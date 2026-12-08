@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexaCalc – Smart Calculator. A modern, responsive calculator web application built with HTML5, CSS3, and Vanilla JavaScript.">
+  <title>NexaCalc – Smart Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Section -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="3" width="24" height="26" rx="5" stroke="currentColor" stroke-width="2.2"/>
+            <rect x="8.5" y="7.5" width="15" height="5.5" rx="1.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="10.5" cy="17.5" r="1.4" fill="currentColor"/>
+            <circle cx="16" cy="17.5" r="1.4" fill="currentColor"/>
+            <circle cx="21.5" cy="17.5" r="1.4" fill="currentColor"/>
+            <circle cx="10.5" cy="22.5" r="1.4" fill="currentColor"/>
+            <circle cx="16" cy="22.5" r="1.4" fill="currentColor"/>
+            <rect x="20.1" y="21.1" width="2.8" height="2.8" rx="0.8" fill="#FFF21A"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>NexaCalc</h1>
+            <span class="brand-badge">Smart Calculator</span>
+          </div>
+          <p class="brand-tagline">Smart Calculations. Simple Solutions.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid" aria-label="Calculator Dashboard">
+      <!-- Calculator Input & Operations Card -->
+      <section class="card calculator-card" aria-labelledby="calculator-heading">
+        <div class="card-header">
+          <h2 id="calculator-heading">Calculator</h2>
+          <span class="selected-op-pill" id="selectedOpIndicator" aria-live="polite">
+            Operation: <strong id="selectedOpLabel">Addition (+)</strong>
+          </span>
+        </div>
+
+        <form id="calculatorForm" class="calculator-form" novalidate>
+          <div class="inputs-header">
+            <span class="section-label">Numbers (<span id="numberCountLabel">2</span> of 4)</span>
+            <button type="button" id="addNumberBtn" class="btn btn-inline-accent">
+              + Add Number
+            </button>
+          </div>
+
+          <div class="inputs-grid" id="inputsGrid">
+            <div class="input-group" data-index="1">
+              <label for="firstNumber">First Number</label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="firstNumber"
+                name="firstNumber"
+                class="number-input"
+                placeholder="e.g. 20 or -4.5"
+                autocomplete="off"
+                aria-describedby="firstNumberError"
+              >
+              <span class="field-feedback" id="firstNumberError" role="alert"></span>
+            </div>
+
+            <div class="input-group" data-index="2">
+              <label for="secondNumber">Second Number</label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="secondNumber"
+                name="secondNumber"
+                class="number-input"
+                placeholder="e.g. 10 or 0.25"
+                autocomplete="off"
+                aria-describedby="secondNumberError"
+              >
+              <span class="field-feedback" id="secondNumberError" role="alert"></span>
+            </div>
+
+            <div class="input-group" data-index="3" hidden>
+              <div class="label-row">
+                <label for="thirdNumber">Third Number</label>
+                <button type="button" class="remove-input-btn" data-remove="3" aria-label="Remove Third Number" title="Remove Third Number">×</button>
+              </div>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="thirdNumber"
+                name="thirdNumber"
+                class="number-input"
+                placeholder="e.g. 5"
+                autocomplete="off"
+                aria-describedby="thirdNumberError"
+                disabled
+              >
+              <span class="field-feedback" id="thirdNumberError" role="alert"></span>
+            </div>
+
+            <div class="input-group" data-index="4" hidden>
+              <div class="label-row">
+                <label for="fourthNumber">Fourth Number</label>
+                <button type="button" class="remove-input-btn" data-remove="4" aria-label="Remove Fourth Number" title="Remove Fourth Number">×</button>
+              </div>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="fourthNumber"
+                name="fourthNumber"
+                class="number-input"
+                placeholder="e.g. 15"
+                autocomplete="off"
+                aria-describedby="fourthNumberError"
+                disabled
+              >
+              <span class="field-feedback" id="fourthNumberError" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="operations-section">
+            <span class="section-label" id="operationsLabel">Select Operation</span>
+            <div class="operations-grid" role="group" aria-labelledby="operationsLabel">
+              <button
+                type="button"
+                class="op-btn active"
+                data-operation="add"
+                data-symbol="+"
+                aria-pressed="true"
+                title="Addition (+)"
+              >
+                <span class="op-symbol">+</span>
+                <span class="op-name">Add</span>
+              </button>
+
+              <button
+                type="button"
+                class="op-btn"
+                data-operation="subtract"
+                data-symbol="-"
+                aria-pressed="false"
+                title="Subtraction (-)"
+              >
+                <span class="op-symbol">−</span>
+                <span class="op-name">Subtract</span>
+              </button>
+
+              <button
+                type="button"
+                class="op-btn"
+                data-operation="multiply"
+                data-symbol="×"
+                aria-pressed="false"
+                title="Multiplication (×)"
+              >
+                <span class="op-symbol">×</span>
+                <span class="op-name">Multiply</span>
+              </button>
+
+              <button
+                type="button"
+                class="op-btn"
+                data-operation="divide"
+                data-symbol="÷"
+                aria-pressed="false"
+                title="Division (÷)"
+              >
+                <span class="op-symbol">÷</span>
+                <span class="op-name">Divide</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button type="submit" id="calculateBtn" class="btn btn-primary">
+              Calculate Result
+            </button>
+            <button type="button" id="clearBtn" class="btn btn-secondary">
+              Clear
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Result Display Card -->
+      <section class="card result-card" aria-labelledby="result-heading">
+        <div class="card-header">
+          <h2 id="result-heading">Result</h2>
+          <span class="status-badge status-idle" id="statusBadge" aria-live="polite">Ready</span>
+        </div>
+
+        <div class="result-display" aria-live="polite">
+          <p class="result-expression" id="resultExpression">Enter two numbers and choose an operation</p>
+          <div class="result-value" id="resultValue">0</div>
+          <p class="result-message" id="resultMessage">Press Enter or click Calculate Result.</p>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="copyResultBtn" class="btn btn-accent" disabled>
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="7" y="7" width="9" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M5 13H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span id="copyBtnText">Copy Result</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Calculation History Card -->
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="card-header">
+          <div class="history-title-wrap">
+            <h2 id="history-heading">Calculation History</h2>
+            <span class="history-count" id="historyCount">0</span>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn btn-ghost" disabled>
+            Clear History
+          </button>
+        </div>
+
+        <div class="history-body">
+          <p class="history-empty" id="historyEmpty">No calculations yet. Your recent results will appear here.</p>
+          <ul class="history-list" id="historyList" aria-label="Previous calculations"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="app-footer">
+      <p>Built with HTML, CSS &amp; JavaScript | EdBytes Internship – Milestone 5</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
